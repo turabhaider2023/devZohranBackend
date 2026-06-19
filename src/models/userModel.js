@@ -33,12 +33,22 @@ const userSchema = new mongoose.Schema({
         min:18
     },
     refreshToken:{
-        type:String
+        type:String,
+        select:false
     },
     role:{
         type:String,
         enum:["user","admin"],
         default:"user"
+    },
+    about:{
+        type:String,
+        default:"the the is the user of devTinder",
+        maxlength:500
+    },
+    skills:{
+        type:[String],
+        default:[]
     }
 },{timestamps:true})
 
